@@ -59,7 +59,7 @@ class Pagination {
   
     goToPage(page) {
       const totalPages = this.getTotalPages();
-      if (page < 1 || page > totalPages) return;
+      if (page < 1 || page > Math.max(1, totalPages)) return;
       
       this.currentPage = page;
       this.updateUI();
@@ -78,14 +78,14 @@ class Pagination {
       const totalPages = this.getTotalPages();
       
       // Update text displays
-      this.elements.currentPage.textContent = this.currentPage;
+      this.elements.currentPage.textContent = totalPages === 0 ? 0 : this.currentPage;
       this.elements.totalPages.textContent = totalPages;
       this.elements.totalItems.textContent = this.totalItems;
       
       // Update button states
       this.elements.firstPage.disabled = this.currentPage === 1;
       this.elements.prevPage.disabled = this.currentPage === 1;
-      this.elements.nextPage.disabled = this.currentPage === totalPages;
-      this.elements.lastPage.disabled = this.currentPage === totalPages;
+      this.elements.nextPage.disabled = this.currentPage >= totalPages;
+      this.elements.lastPage.disabled = this.currentPage >= totalPages;
     }
   }
