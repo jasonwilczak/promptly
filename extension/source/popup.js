@@ -61,8 +61,6 @@ document.addEventListener('DOMContentLoaded', function() {
       
       return textMatch && tagMatch;
     });
-
-    renderPrompts(pagination.getCurrentPageData());
   }
 
   function setLoading(loading) {
@@ -96,23 +94,6 @@ document.addEventListener('DOMContentLoaded', function() {
       element.classList.add('active');
     }
     filterPrompts();
-  }
-
-  function filterPrompts() {
-    const searchTerm = searchInput.value.toLowerCase();
-    
-    const filteredPrompts = allPrompts.filter(prompt => {
-      // Search text match
-      const textMatch = prompt.text.toLowerCase().includes(searchTerm);
-      
-      // Tag filter match
-      const tagMatch = activeTags.size === 0 || 
-        (prompt.tags && prompt.tags.some(tag => activeTags.has(tag)));
-      
-      return textMatch && tagMatch;
-    });
-
-    renderPrompts(filteredPrompts);
   }
 
   function renderPrompts(prompts) {
